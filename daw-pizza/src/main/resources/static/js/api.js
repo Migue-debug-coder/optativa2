@@ -1,96 +1,72 @@
 /**
- * Módulo de Integración API REST (js/api.js)
- * PLANTILLA BASE EN BLANCO PARA EL ALUMNO
- *
- * Instrucciones:
- * 1. Cambia BASE_URL al endpoint de tu entidad (ej: '/tareas', '/productos')
- * 2. Rellena los métodos o añade nuevos según los endpoints disponibles en el backend
- * 3. Reglas importantes del service de Spring Boot:
- *    - PUT: el campo 'id' del body DEBE coincidir con el id de la URL
- *    - POST/PUT: NO envíes campos que el service prohíba (ej: estado, fechaCreacion)
+ * Wrapper global de Fetch con manejo centralizado de errores del backend (HTTP >= 400).
  */
 
-const BASE_URL = '/cambiar-por-tu-endpoint'; // Ejemplo: '/tareas'
+const API_BASE_URL = '';
 
-export const ApiService = {
-
-    /**
-     * GET ALL - Obtener todos los registros
-     * Endpoint: GET /entidad
-     */
-    async getAll() {
-        const response = await fetch(BASE_URL);
-        if (!response.ok) {
-            throw new Error(`Error HTTP ${response.status}: No se pudo cargar el listado.`);
-        }
-        return await response.json();
-    },
-
-    /**
-     * GET BY ID - Obtener un registro por ID
-     * Endpoint: GET /entidad/{id}
-     */
-    async getById(id) {
-        const response = await fetch(`${BASE_URL}/${id}`);
-        if (!response.ok) {
-            const errorText = await response.text();
-            throw new Error(errorText || `No se encontró el registro #${id}`);
-        }
-        return await response.json();
-    },
-
-    /**
-     * POST - Crear un nuevo registro
-     * Endpoint: POST /entidad
-     * ⚠️ No incluir en data los campos que el service no permita (estado, fechaCreacion, etc.)
-     */
-    async create(data) {
-        const response = await fetch(BASE_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data)
-        });
-        if (!response.ok) {
-            const errorText = await response.text();
-            throw new Error(errorText || 'Error al crear el registro');
-        }
-        return await response.json();
-    },
-
-    /**
-     * PUT - Actualizar un registro existente
-     * Endpoint: PUT /entidad/{id}
-     * ⚠️ El campo 'id' del body DEBE coincidir con el id de la URL.
-     * ⚠️ No incluir en data los campos que el service no permita.
-     */
-    async update(id, data) {
-        const response = await fetch(`${BASE_URL}/${id}`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data)
-        });
-        if (!response.ok) {
-            const errorText = await response.text();
-            throw new Error(errorText || `Error al actualizar el registro #${id}`);
-        }
-        return await response.json();
-    },
-
-    /**
-     * DELETE - Borrar un registro por ID
-     * Endpoint: DELETE /entidad/{id}
-     */
-    async delete(id) {
-        const response = await fetch(`${BASE_URL}/${id}`, {
-            method: 'DELETE'
-        });
-        if (!response.ok) {
-            const errorText = await response.text();
-            throw new Error(errorText || `Error al eliminar el registro #${id}`);
-        }
-        return true;
+function mostrarAlerta(mensaje, tipo = 'danger', contenedorId = 'global-alerts') {
+    const contenedor = document.getElementById(contenedorId);
+    if (!contenedor) {
+        alert(mensaje);
+        return;
     }
 
-    // [ALUMNO] Añadir aquí métodos adicionales si son necesarios
-    // Ejemplo: endpoints de acción (/tareas/{id}/iniciar, etc.)
-};
+    contenedor.innerHTML = `
+        <div class="alert alert-${tipo} alert-dismissible fade show" role="alert">
+            <strong>${tipo === 'danger' ? 'Error:' : 'Info:'}</strong> ${mensaje}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+    `;
+}
+
+function limpiarAlertas(contenedorId = 'global-alerts') {
+    const contenedor = document.getElementById(contenedorId);
+    if (contenedor) {
+        contenedor.innerHTML = '';
+    }
+}
+
+async function apiCall(endpoint, options = {}, alertContainerId = 'global-alerts') {
+    limpiarAlertas(alertContainerId);
+
+    const config = {
+        ...options,
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            ...(options.headers || {})
+        }
+    };
+
+    const response = await fetch(`${API_BASE_URL}${endpoint}`, config);
+
+    if (response.status === 204) {
+        return null;
+    }
+
+    if (!response.ok) {
+        let errorMsg = `Error HTTP ${response.status}`;
+        try {
+            const errorData = await response.json();
+            if (errorData && errorData.message) {
+                errorMsg = errorData.message;
+            }
+        } catch (_) {
+            const rawText = await response.text();
+            if (rawText) {
+                errorMsg = rawText;
+            }
+        }
+
+        mostrarAlerta(errorMsg, 'danger', alertContainerId);
+        throw new Error(errorMsg);
+    }
+
+    const text = await response.text();
+    if (!text) return null;
+    try {
+        return JSON.parse(text);
+    } catch (_) {
+        return text;
+    }
+}
