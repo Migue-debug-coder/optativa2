@@ -4,9 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Component;
 
-import com.daw.persistence.entities.Cliente;
 import com.daw.persistence.entities.Pedido;
-import com.daw.services.dtos.PedidoInputDTO;
 import com.daw.services.dtos.PedidoOutputDTO;
 
 import lombok.RequiredArgsConstructor;
@@ -14,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 @Component
 @RequiredArgsConstructor
 public class PedidoMapper {
+	
 	private final PizzaPedidoMapper pizzaPedidoMapper;
 
 	//Método de salida (genera un Output)
@@ -37,22 +36,22 @@ public class PedidoMapper {
 		return dto;
 	}
 	
-	//Método de entrada (genera un entity)
-	public Pedido toEntity(PedidoInputDTO dto) {
-		if(dto == null) {
-			return null;
-		}
-		
-		Cliente cliente = new Cliente();
-		cliente.setId(dto.getClienteId());
-		
-		Pedido entity = new Pedido();
-		entity.setMetodo(dto.getMetodo());
-		entity.setNotas(dto.getNotas());
-		entity.setCliente(cliente);
-
-		return entity;
-	}
+//	//Método de entrada (genera un entity)
+//	public PedidoEntity toEntity(PedidoInputDTO dto) {
+//		if(dto == null) {
+//			return null;
+//		}
+//		
+//		ClienteEntity cliente = new ClienteEntity();
+//		cliente.setId(dto.getClienteId());
+//		
+//		PedidoEntity entity = new PedidoEntity();
+//		entity.setMetodo(dto.getMetodo());
+//		entity.setNotas(dto.getNotas());
+//		entity.setCliente(cliente);
+//
+//		return entity;
+//	}
 	
 	public List<PedidoOutputDTO> toDtos(List<Pedido> entities) {
 		return entities.stream()
@@ -60,9 +59,12 @@ public class PedidoMapper {
 				.toList();
 	}
 	
-	public List<Pedido> toEntities(List<PedidoInputDTO> dtos) {
-		return dtos.stream()
-				.map(p -> this.toEntity(p))
-				.toList();
-	}
+//	public List<PedidoEntity> toEntities(List<PedidoInputDTO> dtos) {
+//		return dtos.stream()
+//				.map(p -> this.toEntity(p))
+//				.toList();
+//	}
+//	
+	
+
 }

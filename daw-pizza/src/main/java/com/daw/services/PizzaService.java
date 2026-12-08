@@ -3,6 +3,7 @@ package com.daw.services;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 import com.daw.persistence.entities.Pizza;
@@ -17,15 +18,18 @@ import lombok.RequiredArgsConstructor;
 @Service
 @RequiredArgsConstructor
 @Validated
+@Transactional
 public class PizzaService {
-
-private final PizzaRepository pizzaRepository;
-private final PizzaMapper pizzaMapper;
 	
+	private final PizzaRepository pizzaRepository;
+	private final PizzaMapper pizzaMapper;
+	
+	@Transactional(readOnly = true)
 	public List<PizzaDTO> findAll(){
 		return this.pizzaMapper.toDtos(this.pizzaRepository.findAll());
 	}
-	
+
+	@Transactional(readOnly = true)
 	public PizzaDTO findById(long idPizza) {
 		if(!this.pizzaRepository.existsById(idPizza)) {
 			throw new ResourceNotFoundException("Pizza no encontrada con ID: " + idPizza);
@@ -34,34 +38,34 @@ private final PizzaMapper pizzaMapper;
 		return this.pizzaMapper.toDto(this.pizzaRepository.findById(idPizza).get());
 	}
 	
-	public PizzaDTO create(@Valid PizzaDTO pizzaDto) {		
-
-		
-		Pizza pizza = this.pizzaMapper.toEntity(pizzaDto);
-		pizzaDto.setId(null);
-		if(pizzaDto.getDisponible() == null) {
-			pizzaDto.setDisponible(true);
+	public PizzaDTO create(@Valid PizzaDTO dto) {		
+		if(dto.getDisponible() == null) {
+			dto.setDisponible(true);
 		}	
-		if(pizzaDto.getVegana() == null) {
-			pizzaDto.setVegana(false);
+		if(dto.getVegana() == null) {
+			dto.setVegana(false);
 		}	
-		if(pizzaDto.getVegetariana() == null) {
-			pizzaDto.setVegetariana(false);
+		if(dto.getVegetariana() == null) {
+			dto.setVegetariana(false);
 		}
 		
-		return this.pizzaMapper.toDto(this.pizzaRepository.save(pizza));
+		Pizza entity = this.pizzaMapper.toEntity(dto);
+		entity.setId(null);
+		
+		return this.pizzaMapper.toDto(this.pizzaRepository.save(entity));
 	}
 	
-	public PizzaDTO update(long idPizza, @Valid PizzaDTO pizzaEntity) {		
-		Pizza pizzaBD = this.pizzaRepository.findById(idPizza)
-				.orElseThrow(() -> new ResourceNotFoundException("Pizza no encontrada con ID: " +idPizza));
+	public PizzaDTO update(long idPizza, @Valid PizzaDTO inputDto) {		
 		
-		pizzaBD.setDescripcion(pizzaEntity.getDescripcion());
-		pizzaBD.setDisponible(pizzaEntity.getDisponible());
-		pizzaBD.setNombre(pizzaEntity.getNombre());
-		pizzaBD.setPrecio(pizzaEntity.getPrecio());
-		pizzaBD.setVegana(pizzaEntity.getVegana());
-		pizzaBD.setVegetariana(pizzaEntity.getVegetariana());
+		Pizza pizzaBD = this.pizzaRepository.findById(idPizza)
+				.orElseThrow(() -> new ResourceNotFoundException("Pizza no encontrada con ID: " + idPizza));
+		
+		pizzaBD.setDescripcion(inputDto.getDescripcion());
+		pizzaBD.setDisponible(inputDto.getDisponible());
+		pizzaBD.setNombre(inputDto.getNombre());
+		pizzaBD.setPrecio(inputDto.getPrecio());
+		pizzaBD.setVegana(inputDto.getVegana());
+		pizzaBD.setVegetariana(inputDto.getVegetariana());
 		
 		return this.pizzaMapper.toDto(this.pizzaRepository.save(pizzaBD));
 	}
@@ -73,4 +77,5 @@ private final PizzaMapper pizzaMapper;
 		
 		this.pizzaRepository.deleteById(idPizza);
 	}
+
 }

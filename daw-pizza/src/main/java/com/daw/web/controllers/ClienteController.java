@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.daw.persistence.entities.Cliente;
 import com.daw.services.ClienteService;
 import com.daw.services.dtos.ClienteDTO;
 
@@ -33,22 +32,22 @@ public class ClienteController {
 	}
 
 	@GetMapping("/{idCliente}")
-	public ResponseEntity<Cliente> findById(@PathVariable long idCliente) {
+	public ResponseEntity<ClienteDTO> findById(@PathVariable long idCliente) {
 		return ResponseEntity.ok(this.clienteService.findById(idCliente));
 	}
 
 	@PostMapping
-	public ResponseEntity<?> create(@Valid @RequestBody ClienteDTO cliente) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(this.clienteService.create(cliente));
+	public ResponseEntity<ClienteDTO> create(@Valid @RequestBody ClienteDTO dto) {
+		return ResponseEntity.status(HttpStatus.CREATED).body(this.clienteService.create(dto));
 	}
 
 	@PutMapping("/{idCliente}")
-	public ResponseEntity<?> update(@PathVariable int idCliente, @Valid @RequestBody Cliente cliente) {
-		return ResponseEntity.ok(this.clienteService.update(idCliente, cliente));
+	public ResponseEntity<ClienteDTO> update(@PathVariable int idCliente, @Valid @RequestBody ClienteDTO dto) {
+		return ResponseEntity.ok(this.clienteService.update(idCliente, dto));
 	}
 
 	@DeleteMapping("/{idCliente}")
-	public ResponseEntity<?> delete(@PathVariable int idCliente) {
+	public ResponseEntity<ClienteDTO> delete(@PathVariable int idCliente) {
 		this.clienteService.deleteById(idCliente);
 		return ResponseEntity.ok().build();
 	}

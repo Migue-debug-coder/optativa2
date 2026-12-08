@@ -1,7 +1,5 @@
 package com.daw.persistence.entities;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -23,19 +21,19 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class PizzaPedido {
+	
 	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-	@NotNull(message = "La cantidad es obligatoria")
-	@DecimalMin(value = "0.5",inclusive = true, message = "La cantidad debe ser superior a 0.5")
+    @NotNull(message = "La cantidad es obligatoria")
+    @DecimalMin(value = "0.5", inclusive = true, message = "La cantidad mínima debe ser 0.5")
     @Column(nullable = false, columnDefinition = "DECIMAL(2,1)")
     private Double cantidad;
-	    
+    
     @Column(nullable = false, columnDefinition = "DECIMAL(5,2)")
     private Double precio;
-	    
-    @JsonIgnore
+    
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "pedido_id", nullable = false)
     private Pedido pedido;

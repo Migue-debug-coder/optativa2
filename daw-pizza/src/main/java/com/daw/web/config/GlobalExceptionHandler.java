@@ -19,70 +19,70 @@ import jakarta.validation.ConstraintViolationException;
 @RestControllerAdvice // Con esta notación le decimos a Spring que esta clase va actuar como un filtro para los controladores
 public class GlobalExceptionHandler {
 	
-	@ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleResourceNotFoundException(ResourceNotFoundException ex) {
-        ErrorResponse error = new ErrorResponse(
-                HttpStatus.NOT_FOUND.value(),
-                HttpStatus.NOT_FOUND.getReasonPhrase(),
-                ex.getMessage()
-        );
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
-    }
+	 @ExceptionHandler(ResourceNotFoundException.class)
+	    public ResponseEntity<ErrorResponse> handleResourceNotFoundException(ResourceNotFoundException ex) {
+	        ErrorResponse error = new ErrorResponse(
+	                HttpStatus.NOT_FOUND.value(),
+	                HttpStatus.NOT_FOUND.getReasonPhrase(),
+	                ex.getMessage()
+	        );
+	        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+	    }
 
-    @ExceptionHandler(BusinessRuleException.class)
-    public ResponseEntity<ErrorResponse> handleBusinessRuleException(BusinessRuleException ex) {
-        ErrorResponse error = new ErrorResponse(
-                HttpStatus.BAD_REQUEST.value(),
-                HttpStatus.BAD_REQUEST.getReasonPhrase(),
-                ex.getMessage()
-        );
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
-    }
+	    @ExceptionHandler(BusinessRuleException.class)
+	    public ResponseEntity<ErrorResponse> handleBusinessRuleException(BusinessRuleException ex) {
+	        ErrorResponse error = new ErrorResponse(
+	                HttpStatus.BAD_REQUEST.value(),
+	                HttpStatus.BAD_REQUEST.getReasonPhrase(),
+	                ex.getMessage()
+	        );
+	        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+	    }
 
-    @ExceptionHandler(BadRequestException.class)
-    public ResponseEntity<ErrorResponse> handleBadRequestException(BadRequestException ex) {
-        ErrorResponse error = new ErrorResponse(
-                HttpStatus.BAD_REQUEST.value(),
-                HttpStatus.BAD_REQUEST.getReasonPhrase(),
-                ex.getMessage()
-        );
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
-    }
+	    @ExceptionHandler(BadRequestException.class)
+	    public ResponseEntity<ErrorResponse> handleBadRequestException(BadRequestException ex) {
+	        ErrorResponse error = new ErrorResponse(
+	                HttpStatus.BAD_REQUEST.value(),
+	                HttpStatus.BAD_REQUEST.getReasonPhrase(),
+	                ex.getMessage()
+	        );
+	        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+	    }
 
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ErrorResponse> handleValidationExceptions(MethodArgumentNotValidException ex) {
-        String detailMessage = ex.getBindingResult().getFieldErrors().stream()
-                .map(FieldError::getDefaultMessage)
-                .collect(Collectors.joining(", "));
+	    @ExceptionHandler(MethodArgumentNotValidException.class)
+	    public ResponseEntity<ErrorResponse> handleValidationExceptions(MethodArgumentNotValidException ex) {
+	        String detailMessage = ex.getBindingResult().getFieldErrors().stream()
+	                .map(FieldError::getDefaultMessage)
+	                .collect(Collectors.joining(", "));
 
-        ErrorResponse error = new ErrorResponse(
-                HttpStatus.BAD_REQUEST.value(),
-                HttpStatus.BAD_REQUEST.getReasonPhrase(),
-                "Error de validación: " + detailMessage
-        );
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
-    }
-    
-    @ExceptionHandler(ConstraintViolationException.class)
-    public ResponseEntity<ErrorResponse> handleConstraintViolation(ConstraintViolationException ex) {
-        String detailMessage = ex.getConstraintViolations().stream()
-                .map(cv -> cv.getPropertyPath() + ": " + cv.getMessage())
-                .collect(Collectors.joining(", "));
-        ErrorResponse error = new ErrorResponse(
-                HttpStatus.BAD_REQUEST.value(),
-                HttpStatus.BAD_REQUEST.getReasonPhrase(),
-                "Error de validación en servicio: " + detailMessage
-        );
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
-    }
+	        ErrorResponse error = new ErrorResponse(
+	                HttpStatus.BAD_REQUEST.value(),
+	                HttpStatus.BAD_REQUEST.getReasonPhrase(),
+	                "Error de validación: " + detailMessage
+	        );
+	        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+	    }
+	    
+	    @ExceptionHandler(ConstraintViolationException.class)
+	    public ResponseEntity<ErrorResponse> handleConstraintViolation(ConstraintViolationException ex) {
+	        String detailMessage = ex.getConstraintViolations().stream()
+	                .map(cv -> cv.getPropertyPath() + ": " + cv.getMessage())
+	                .collect(Collectors.joining(", "));
+	        ErrorResponse error = new ErrorResponse(
+	                HttpStatus.BAD_REQUEST.value(),
+	                HttpStatus.BAD_REQUEST.getReasonPhrase(),
+	                "Error de validación en servicio: " + detailMessage
+	        );
+	        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+	    }
 
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponse> handleGeneralException(Exception ex) {
-        ErrorResponse error = new ErrorResponse(
-                HttpStatus.INTERNAL_SERVER_ERROR.value(),
-                HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase(),
-                "Ha ocurrido un error inesperado en el servidor: " + ex.getMessage()
-        );
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
-    }
+	    @ExceptionHandler(Exception.class)
+	    public ResponseEntity<ErrorResponse> handleGeneralException(Exception ex) {
+	        ErrorResponse error = new ErrorResponse(
+	                HttpStatus.INTERNAL_SERVER_ERROR.value(),
+	                HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase(),
+	                "Ha ocurrido un error inesperado en el servidor: " + ex.getMessage()
+	        );
+	        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
+	    }
 }

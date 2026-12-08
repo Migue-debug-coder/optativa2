@@ -24,16 +24,16 @@ public class Pizza {
 	private Long id;
 
 	@NotBlank(message = "El nombre de la pizza no puede estar vacío")
-	@Size(max = 30,message = "El nombre de la pizza no puede superar los 30 carcateres")
+    @Size(max = 30, message = "El nombre no puede superar los 30 caracteres")
 	@Column(nullable = false, length = 30)
 	private String nombre;
 	
-	@Size(max = 150,message = "La descripción no puede superar los 30 carcateres")
+	@Size(max = 150, message = "La descripción no puede superar los 150 caracteres")
 	@Column(length = 150)
 	private String descripcion;
 
 	@NotNull(message = "El precio es obligatorio")
-	@DecimalMin(value = "3.90",inclusive = true, message = "El precio debe ser superior a 3.90")
+    @DecimalMin(value = "3.90", inclusive = true, message = "El precio debe ser superior a 3.90€")
     @Column(nullable = false, columnDefinition = "DECIMAL(5,2)")
     private Double precio;
     
@@ -42,7 +42,7 @@ public class Pizza {
     
     @Column(nullable = false)
     private Boolean vegana;
-    
+
     @Column(nullable = false)
     private Boolean bordes;
     

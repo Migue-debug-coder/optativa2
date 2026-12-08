@@ -3,6 +3,7 @@ package com.daw.services;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 import com.daw.persistence.entities.Cliente;
@@ -18,25 +19,27 @@ import lombok.RequiredArgsConstructor;
 @Service
 @RequiredArgsConstructor
 @Validated
+@Transactional
 public class ClienteService {
 	
 	private final ClienteRepository clienteRepository;
 	private final ClienteMapper clienteMapper;
 	
+	@Transactional(readOnly = true)
 	public List<ClienteDTO> findAll(){
 		return this.clienteMapper.toDtos(this.clienteRepository.findAll());
 	}
-	
-	public Cliente findById(long idCliente) {
+
+	@Transactional(readOnly = true)
+	public ClienteDTO findById(long idCliente) {
 		if (!this.clienteRepository.existsById(idCliente)) {
 			throw new ResourceNotFoundException("Cliente no encontrado con ID: " + idCliente);
 		}
 
-		return this.clienteRepository.findById(idCliente).get();
+		return this.clienteMapper.toDto(this.clienteRepository.findById(idCliente).get());
 	}
 	
 	public ClienteDTO create(@Valid ClienteDTO dto) {
-		
 		Cliente entity = this.clienteMapper.toEntity(dto);
 		
 		entity.setId(null);
@@ -47,28 +50,29 @@ public class ClienteService {
 		if(this.clienteRepository.existsByTelefono(entity.getTelefono())) {
             throw new BusinessRuleException("Ya existe un cliente registrado con el teléfono: " + entity.getTelefono());
         }
-				
+
 		return this.clienteMapper.toDto(this.clienteRepository.save(entity));
 	}
 	
-	public Cliente update(int idCliente, @Valid Cliente cliente) {
-		Cliente clienteBD = this.findById(idCliente);
+	public ClienteDTO update(long idCliente, @Valid ClienteDTO dto) {
+		Cliente clienteBD = this.clienteRepository.findById(idCliente)
+				.orElseThrow(() -> new ResourceNotFoundException("Cliente no encontrado con ID: " + idCliente)); 
 		
         // Validar email único si cambió
-        if (!cliente.getEmail().equalsIgnoreCase(clienteBD.getEmail()) && clienteRepository.existsByEmail(cliente.getEmail())) {
-            throw new BusinessRuleException("Ya existe otro cliente con el email: " + cliente.getEmail());
+        if (!dto.getEmail().equalsIgnoreCase(clienteBD.getEmail()) && clienteRepository.existsByEmail(dto.getEmail())) {
+            throw new BusinessRuleException("Ya existe otro cliente con el email: " + dto.getEmail());
         }
         // Validar teléfono único si cambió
-        if (!cliente.getTelefono().equals(clienteBD.getTelefono()) && clienteRepository.existsByTelefono(cliente.getTelefono())) {
-            throw new BusinessRuleException("Ya existe otro cliente con el teléfono: " + cliente.getTelefono());
+        if (!dto.getTelefono().equals(clienteBD.getTelefono()) && clienteRepository.existsByTelefono(dto.getTelefono())) {
+            throw new BusinessRuleException("Ya existe otro cliente con el teléfono: " + dto.getTelefono());
         }
 		
-		clienteBD.setNombre(cliente.getNombre());
-		clienteBD.setDireccion(cliente.getDireccion());
-		clienteBD.setEmail(cliente.getEmail());
-		clienteBD.setTelefono(cliente.getTelefono());
+		clienteBD.setNombre(dto.getNombre());
+		clienteBD.setDireccion(dto.getDireccion());
+		clienteBD.setEmail(dto.getEmail());
+		clienteBD.setTelefono(dto.getTelefono());
 
-		return this.clienteRepository.save(clienteBD);
+		return this.clienteMapper.toDto(this.clienteRepository.save(clienteBD));
 	}
 	
 	public void deleteById(long idCliente) {
@@ -78,4 +82,6 @@ public class ClienteService {
 
 		this.clienteRepository.deleteById(idCliente);
 	}
+	
+
 }

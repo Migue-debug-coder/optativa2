@@ -30,23 +30,22 @@ import lombok.Setter;
 public class Pedido {
 	
 	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
-	    
-	@Column(nullable = false)
-	private LocalDateTime fecha;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    @Column(nullable = false)
+    private LocalDateTime fecha;
 
-	@Column(nullable = false, columnDefinition = "DECIMAL(6,2)")
-	private Double total;
-		
+    @Column(nullable = false, columnDefinition = "DECIMAL(6,2)")
+    private Double total;
+	
 	@Enumerated(EnumType.STRING)
 	private Metodo metodo;
 	
-	@Size(max = 200,message = "Las notas no pueden superar los 200 carcateres")
+	@Size(max = 200, message = "Las notas no pueden superar los 200 caracteres")
     @Column(length = 200)
     private String notas;
-	
-	
+    
     @OneToMany(mappedBy = "pedido",
     		cascade = CascadeType.ALL,
     		orphanRemoval = true)

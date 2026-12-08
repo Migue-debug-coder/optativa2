@@ -37,17 +37,17 @@ public class PizzaController {
 	}
 
 	@PostMapping
-	public ResponseEntity<?> create(@Valid @RequestBody PizzaDTO pizzaDto) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(this.pizzaService.create(pizzaDto));
+	public ResponseEntity<PizzaDTO> create(@Valid @RequestBody PizzaDTO pizza) {
+		return ResponseEntity.status(HttpStatus.CREATED).body(this.pizzaService.create(pizza));
 	}
 
 	@PutMapping("/{idPizza}")
-	public ResponseEntity<?> update(@PathVariable long idPizza, @Valid @RequestBody PizzaDTO pizzaDto) {
-		return ResponseEntity.ok(this.pizzaService.update(idPizza, pizzaDto));
+	public ResponseEntity<PizzaDTO> update(@PathVariable long idPizza, @Valid @RequestBody PizzaDTO pizza) {
+		return ResponseEntity.ok(this.pizzaService.update(idPizza, pizza));
 	}
 
 	@DeleteMapping("/{idPizza}")
-	public ResponseEntity<?> delete(@PathVariable long idPizza) {
+	public ResponseEntity<PizzaDTO> delete(@PathVariable long idPizza) {
 		this.pizzaService.deleteById(idPizza);
 		return ResponseEntity.ok().build();
 	}

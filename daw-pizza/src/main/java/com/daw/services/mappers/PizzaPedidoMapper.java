@@ -11,6 +11,7 @@ import com.daw.services.dtos.PizzaPedidoOutputDTO;
 
 @Component
 public class PizzaPedidoMapper {
+
 	public PizzaPedidoOutputDTO toDto(PizzaPedido entity) {
 		if(entity == null) {
 			return null;
