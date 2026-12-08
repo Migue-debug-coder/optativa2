@@ -12,8 +12,9 @@
     <nav class="navbar navbar-dark bg-dark">
         <div class="container">
             <span class="navbar-brand">GESTIÓN DE PEDIDOS</span>
-            <a class="nav-link text-white" href="clientes.html">Clientes</a>
+            <a class="nav-link text-white" href="index.html">Clientes</a>
             <a class="nav-link text-white" href="pizzas.html">Pizzas</a>
+            <a class="nav-link text-white" href="pedidos.html">Pedidos</a>
         </div>
     </nav>
 
@@ -30,8 +31,13 @@
 
         <!-- Buscador opcional -->
         <div class="input-group input-group-sm mb-3">
-            <input type="text" id="filtro-texto" class="form-control" placeholder="Buscar...">
-            <button class="btn btn-outline-secondary" id="btn-buscar" type="button">Buscar</button>
+            <select id="filtro-metodo" class="form-select">
+                <option value="">Todos los métodos</option>
+                <option value="DOMICILIO">Domicilio</option>
+                <option value="RECOGER">Para llevar</option>
+                <option value="LOCAL">Consumir en el local</option>
+            </select>
+            <button class="btn btn-outline-secondary" id="btn-filtrar-metodo" type="button">Buscar</button>
             <button class="btn btn-outline-secondary" id="btn-reset" type="button">Ver todos</button>
         </div>
 
@@ -40,10 +46,10 @@
             <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Nombre</th>
-                    <th>Dirección</th>
-                    <th>Email</th>
-                    <th>Teléfono</th>
+                    <th>Cliente</th>
+                    <th>Fecha</th>
+                    <th>Método</th>
+                    <th>Total</th>
                     <th>Acciones</th>
                 </tr>
             </thead>
@@ -57,7 +63,7 @@
             <div class="modal-content">
                 <form id="form-entidad">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="modalFormTitulo">Cliente</h5>
+                        <h5 class="modal-title" id="modalFormTitulo">Pedido</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                     </div>
                     <div class="modal-body">
@@ -65,23 +71,26 @@
 
                         <!-- Ejemplos de tipos de campos (adaptar IDs a tu entidad) -->
                         <div class="mb-2">
-                            <label for="cliente-nombre" class="form-label">Nombre</label>
-                            <input type="text" id="cliente-nombre" class="form-control form-control-sm">
+                            <label for="pedido-cliente" class="form-label">Cliente</label>
+                            <select id="pedido-cliente" class="form-select form-select-sm" required>
+                                <option value="">Seleccione un cliente...</option>
+                            </select>
                         </div>
-                        
+
                         <div class="mb-2">
-                            <label for="cliente-direccion" class="form-label">Dirección</label>
-                            <input type="text" id="cliente-direccion" class="form-control form-control-sm">
+                            <label for="pedido-metodo" class="form-label">Método</label>
+                            <select id="pedido-metodo" class="form-select form-select-sm" required>
+                                <option value="">Seleccione...</option>
+                                <option value="DOMICILIO">Domicilio</option>
+                                <option value="RECOGER">Para llevar</option>
+                                <option value="LOCAL">Consumir en el local</option>
+                            </select>
                         </div>
-                        
+
                         <div class="mb-2">
-                            <label for="cliente-email" class="form-label">Email</label>
-                            <input type="email" id="cliente-email" class="form-control form-control-sm">
-                        </div>
-                        
-                        <div class="mb-2">
-                            <label for="cliente-telefono" class="form-label">Teléfono</label>
-                            <input type="text" id="cliente-telefono" class="form-control form-control-sm">
+                            <label for="pedido-notas" class="form-label">Notas</label>
+                            <textarea id="pedido-notas" class="form-control form-control-sm"
+                                      rows="3"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -114,7 +123,7 @@
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="modalSubCrudTitulo">Gestión de Ítems</h5>
+                    <h5 class="modal-title" id="modalSubCrudTitulo">Pizzas del Pedido</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body">
@@ -123,9 +132,9 @@
                     <!-- Mini-formulario de la entidad débil (ej. PizzaPedido) -->
                     <form id="form-subentidad" class="row g-2 align-items-end border rounded p-2 mb-3 bg-light">
                         <div class="col-md-5">
-                            <label for="subSelect" class="form-label mb-1">Relación (Select)</label>
+                            <label for="subSelect" class="form-label mb-1">Pizza</label>
                             <select id="subSelect" class="form-select form-select-sm">
-                                <option value="">Seleccione...</option>
+                                <option value="">Seleccione una pizza...</option>
                             </select>
                         </div>
                         <div class="col-md-4">
@@ -143,9 +152,10 @@
                         <thead>
                             <tr>
                                 <th>ID</th>
-                                <th>Elemento</th>
+                                <th>Pizza</th>
                                 <th>Cantidad</th>
-                                <th>Precio</th>
+                                <th>Precio unitario</th>
+                                <th>Subtotal</th>
                                 <th>Acciones</th>
                             </tr>
                         </thead>
@@ -162,6 +172,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/api.js"></script>
     <script src="js/crud.js"></script>
-    <script src="js/clientes.js"></script>
+    <script src="js/pedidos.js"></script>
 </body>
 </html>

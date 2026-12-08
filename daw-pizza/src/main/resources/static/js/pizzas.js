@@ -6,7 +6,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    new CrudManager({
+   const manager =  new CrudManager({
         // 1. Ruta base de tu controlador Spring Boot (ej: '/api/pizzas', '/api/pedidos')
         endpoint: '/pizzas',
 
@@ -41,6 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		limpiarFormulario: () => {
 		    document.getElementById('pizza-disponible').checked = true;
 		},
+		
 
         // =====================================================================
         // 5. (OPCIONAL) ENTIDAD DÉBIL / MAESTRO-DETALLE (ej. Pedido -> PizzaPedido)
@@ -64,4 +65,33 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         */
     });
+	
+	document.getElementById('btn-con-ingrediente')
+	    .addEventListener('click', () => {
+	        const ingrediente =
+	            document.getElementById('filtro-ingrediente').value.trim();
+
+	        if (ingrediente) {
+	            manager.cargarTodos(
+	                `/pizzas/ingrediente?ingrediente=${encodeURIComponent(ingrediente)}`
+	            );
+	        }
+	});
+
+	document.getElementById('btn-sin-ingrediente')
+	    .addEventListener('click', () => {
+	        const ingrediente =
+	            document.getElementById('filtro-ingrediente').value.trim();
+
+	        if (ingrediente) {
+	            manager.cargarTodos(
+	                `/pizzas/sin-ingrediente?ingrediente=${encodeURIComponent(ingrediente)}`
+	            );
+	        }
+	});
+
+	document.getElementById('btn-disponibles')
+	    .addEventListener('click', () => {
+	        manager.cargarTodos('/pizzas/disponibles');
+	});
 });

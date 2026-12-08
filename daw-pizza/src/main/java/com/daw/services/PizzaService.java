@@ -65,6 +65,7 @@ public class PizzaService {
 		pizzaBD.setNombre(inputDto.getNombre());
 		pizzaBD.setPrecio(inputDto.getPrecio());
 		pizzaBD.setVegana(inputDto.getVegana());
+		pizzaBD.setBordes(inputDto.getBordes());
 		pizzaBD.setVegetariana(inputDto.getVegetariana());
 		
 		return this.pizzaMapper.toDto(this.pizzaRepository.save(pizzaBD));
