@@ -83,5 +83,15 @@ public class ClienteService {
 		this.clienteRepository.deleteById(idCliente);
 	}
 	
+	@Transactional(readOnly = true)
+	public List<ClienteDTO> findByTelefono(String telefono) {
+	    if (!this.clienteRepository.existsByTelefono(telefono)) {
+	        throw new ResourceNotFoundException("Cliente no encontrado con teléfono: " + telefono);
+	    }
+
+	    Cliente cliente = this.clienteRepository.findByTelefono(telefono).get();
+	    return List.of(this.clienteMapper.toDto(cliente));
+	}
+	
 
 }

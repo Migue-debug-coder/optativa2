@@ -11,6 +11,7 @@ import com.daw.persistence.entities.Cliente;
 import com.daw.persistence.entities.Pedido;
 import com.daw.persistence.entities.Pizza;
 import com.daw.persistence.entities.PizzaPedido;
+import com.daw.persistence.entities.enums.Metodo;
 import com.daw.persistence.repositories.ClienteRepository;
 import com.daw.persistence.repositories.PedidoRepository;
 import com.daw.persistence.repositories.PizzaPedidoRepository;
@@ -194,5 +195,20 @@ public class PedidoService {
 				.sum();
 		pedidoEntity.setTotal(nuevoTotal);
 	}
+	
+	@Transactional(readOnly = true)
+	public List<PedidoOutputDTO> findByMetodo(Metodo metodo) {
+	    return this.pedidoMapper.toDtos(this.pedidoRepository.findByMetodo(metodo));
+	}
+
+	@Transactional(readOnly = true)
+	public List<PedidoOutputDTO> findByCliente(long idCliente) {
+	    if (!this.clienteRepository.existsById(idCliente)) {
+	        throw new ResourceNotFoundException("Cliente no encontrado con ID: " + idCliente);
+	    }
+
+	    return this.pedidoMapper.toDtos(this.pedidoRepository.findByCliente_Id(idCliente));
+	}
+
 	
 }

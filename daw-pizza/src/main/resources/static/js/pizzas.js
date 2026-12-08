@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
             precio: parseFloat(document.getElementById('pizza-precio').value) || null,
 			vegetariana: document.getElementById('pizza-vegetariana').checked,
 			vegana: document.getElementById('pizza-vegana').checked,
-			bordes: document.getElementById('pizza-vegetariana').checked,
+			bordes: document.getElementById('pizza-bordes').checked,
 			disponible: document.getElementById('pizza-disponible').checked
         }),
 
@@ -37,6 +37,10 @@ document.addEventListener('DOMContentLoaded', () => {
 			document.getElementById('pizza-bordes').checked = Boolean(pizza.bordes);
 			document.getElementById('pizza-disponible').checked = Boolean(pizza.disponible);
         },
+		
+		limpiarFormulario: () => {
+		    document.getElementById('pizza-disponible').checked = true;
+		},
 
         // =====================================================================
         // 5. (OPCIONAL) ENTIDAD DÉBIL / MAESTRO-DETALLE (ej. Pedido -> PizzaPedido)

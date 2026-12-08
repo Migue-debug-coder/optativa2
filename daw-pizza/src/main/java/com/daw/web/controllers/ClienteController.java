@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.daw.services.ClienteService;
@@ -50,5 +51,10 @@ public class ClienteController {
 	public ResponseEntity<ClienteDTO> delete(@PathVariable int idCliente) {
 		this.clienteService.deleteById(idCliente);
 		return ResponseEntity.ok().build();
+	}
+	
+	@GetMapping("/buscar")
+	public ResponseEntity<List<ClienteDTO>> findByTelefono(@RequestParam String telefono) {
+	    return ResponseEntity.ok(this.clienteService.findByTelefono(telefono));
 	}
 }

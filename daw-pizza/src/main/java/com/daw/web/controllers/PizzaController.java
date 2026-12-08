@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.daw.services.PizzaService;
@@ -50,5 +51,25 @@ public class PizzaController {
 	public ResponseEntity<PizzaDTO> delete(@PathVariable long idPizza) {
 		this.pizzaService.deleteById(idPizza);
 		return ResponseEntity.ok().build();
+	}
+	
+	@GetMapping("/disponibles")
+	public ResponseEntity<List<PizzaDTO>> disponibles() {
+	    return ResponseEntity.ok(this.pizzaService.findDisponiblesOrdenadas());
+	}
+
+	@GetMapping("/buscar")
+	public ResponseEntity<List<PizzaDTO>> buscarPorNombre(@RequestParam String nombre) {
+	    return ResponseEntity.ok(this.pizzaService.findDisponiblesPorNombre(nombre));
+	}
+
+	@GetMapping("/ingrediente")
+	public ResponseEntity<List<PizzaDTO>> buscarPorIngrediente(@RequestParam String ingrediente) {
+	    return ResponseEntity.ok(this.pizzaService.findPorIngrediente(ingrediente));
+	}
+
+	@GetMapping("/sin-ingrediente")
+	public ResponseEntity<List<PizzaDTO>> buscarSinIngrediente(@RequestParam String ingrediente) {
+	    return ResponseEntity.ok(this.pizzaService.findSinIngrediente(ingrediente));
 	}
 }

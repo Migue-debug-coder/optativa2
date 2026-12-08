@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.daw.persistence.entities.enums.Metodo;
 import com.daw.services.PedidoService;
 import com.daw.services.dtos.PedidoInputDTO;
 import com.daw.services.dtos.PedidoOutputDTO;
@@ -83,6 +84,17 @@ public class PedidoController {
 	public ResponseEntity<PedidoOutputDTO> delete(@PathVariable long idPedido, @PathVariable long idPizzaPedido) {
 		this.pedidoService.deletePizza(idPedido, idPizzaPedido);
 		return ResponseEntity.ok().build();
+	}
+	
+	@GetMapping("/metodo/{metodo}")
+	public ResponseEntity<List<PedidoOutputDTO>> findByMetodo(@PathVariable Metodo metodo) {
+	    return ResponseEntity.ok(this.pedidoService.findByMetodo(metodo));
+	}
+
+
+	@GetMapping("/cliente/{idCliente}")
+	public ResponseEntity<List<PedidoOutputDTO>> findByCliente(@PathVariable long idCliente) {
+	    return ResponseEntity.ok(this.pedidoService.findByCliente(idCliente));
 	}
 
 

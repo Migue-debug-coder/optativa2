@@ -77,5 +77,33 @@ public class PizzaService {
 		
 		this.pizzaRepository.deleteById(idPizza);
 	}
+	
+	@Transactional(readOnly = true)
+	public List<PizzaDTO> findDisponiblesOrdenadas() {
+	    return this.pizzaMapper.toDtos(
+	        this.pizzaRepository.findByDisponibleTrueOrderByPrecioAsc()
+	    );
+	}
+
+	@Transactional(readOnly = true)
+	public List<PizzaDTO> findDisponiblesPorNombre(String nombre) {
+	    return this.pizzaMapper.toDtos(
+	        this.pizzaRepository.findByDisponibleTrueAndNombreContainingIgnoreCase(nombre)
+	    );
+	}
+
+	@Transactional(readOnly = true)
+	public List<PizzaDTO> findPorIngrediente(String ingrediente) {
+	    return this.pizzaMapper.toDtos(
+	        this.pizzaRepository.buscarPorIngrediente(ingrediente)
+	    );
+	}
+
+	@Transactional(readOnly = true)
+	public List<PizzaDTO> findSinIngrediente(String ingrediente) {
+	    return this.pizzaMapper.toDtos(
+	        this.pizzaRepository.buscarSinIngrediente(ingrediente)
+	    );
+	}
 
 }
