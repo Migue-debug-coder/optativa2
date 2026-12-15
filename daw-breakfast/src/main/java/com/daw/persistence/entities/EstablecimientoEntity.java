@@ -18,6 +18,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class EstablecimientoEntity {
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
@@ -28,8 +29,9 @@ public class EstablecimientoEntity {
 	
 	@NotBlank(message = "La ubicación no puede estar vacía")
 	@Size(max = 255, message = "La ubicación no puede superar los 255 caracteres")
+	@Column(nullable = false, length = 255)
 	private String ubicacion;
 	
-    @Column(nullable = false, columnDefinition = "DECIMAL(3,1)")
+    @Column(nullable = false, columnDefinition = "DECIMAL(3,2)")
 	private Double puntuacion;
 }
